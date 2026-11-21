@@ -1,0 +1,70 @@
+﻿{
+    "name":  "ghostfield-crew",
+    "version":  "0.1.0",
+    "displayName":  "GhostField Crew",
+    "description":  "Explains Wi-Fi dead zones and room bass modes, with a tool that computes room modes. Links to the GhostField browser apps.",
+    "author":  "Prabodh1231",
+    "iconPath":  "assets/icon.png",
+    "agents":  [
+                   "agents/ghostfield.json"
+               ],
+    "skills":  [
+                   "skills/ghostfield-guide"
+               ],
+    "tags":  [
+                 "physics",
+                 "wifi",
+                 "acoustics"
+             ],
+    "backend":  {
+                    "entryPoint":  "backend/server.py",
+                    "port":  "auto",
+                    "healthCheck":  "/health"
+                },
+    "license":  "MIT",
+    "minKiroCrewVersion":  "0.12.0",
+    "permissions":  {
+                        "api":  [
+                                    "/apps/ghostfield-crew/api",
+                                    "/apps/ghostfield-crew/api/*"
+                                ]
+                    },
+    "agentTools":  {
+                       "route":  "agent-tools",
+                       "tools":  [
+                                     {
+                                         "name":  "ghostfield_room_modes",
+                                         "title":  "Room bass modes",
+                                         "description":  "Compute the lowest horizontal bass (axial, tangential) resonance frequencies of a rectangular room in Hz, using the same 2D model as the GhostField bass app. Use when the user gives room length and width.",
+                                         "inputSchema":  {
+                                                             "type":  "object",
+                                                             "properties":  {
+                                                                                "length_m":  {
+                                                                                                 "type":  "number",
+                                                                                                 "minimum":  0.5,
+                                                                                                 "maximum":  50,
+                                                                                                 "description":  "Room length in metres"
+                                                                                             },
+                                                                                "width_m":  {
+                                                                                                "type":  "number",
+                                                                                                "minimum":  0.5,
+                                                                                                "maximum":  50,
+                                                                                                "description":  "Room width in metres"
+                                                                                            },
+                                                                                "count":  {
+                                                                                              "type":  "integer",
+                                                                                              "minimum":  1,
+                                                                                              "maximum":  20,
+                                                                                              "description":  "How many modes to return (default 8)"
+                                                                                          }
+                                                                            },
+                                                             "required":  [
+                                                                              "length_m",
+                                                                              "width_m"
+                                                                          ]
+                                                         },
+                                         "maxResultChars":  4000
+                                     }
+                                 ]
+                   }
+}
